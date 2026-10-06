@@ -84,3 +84,29 @@ describe("Navbar", () => {
     expect(document.getElementById("mobile-menu")).not.toBeNull();
   });
 });
+
+describe("Navbar keyboard handling", () => {
+  it("returns focus to the toggle on Escape", async () => {
+    render(<Navbar />);
+    await userEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    await userEvent.keyboard("{Escape}");
+    expect(screen.getByRole("button", { name: "Open menu" })).toHaveFocus();
+  });
+
+  it("wraps Tab from the last item to the first while the menu is open", async () => {
+    render(<Navbar />);
+    await userEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    const links = within(document.getElementById("mobile-menu")!).getAllByRole("link");
+    links[links.length - 1].focus();
+    await userEvent.tab();
+    expect(screen.getByRole("link", { name: hotel.name })).toHaveFocus();
+  });
+
+  it("pulls focus back into the header when Tab is pressed from the page", async () => {
+    render(<Navbar />);
+    await userEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    (document.activeElement as HTMLElement).blur();
+    await userEvent.tab();
+    expect(screen.getByRole("link", { name: hotel.name })).toHaveFocus();
+  });
+});

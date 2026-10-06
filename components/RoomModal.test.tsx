@@ -30,14 +30,14 @@ describe("RoomModal", () => {
     expect(main()).toHaveAttribute("src", standard.photos[0].src);
     await userEvent.click(screen.getByRole("button", { name: `Show photo 2 of ${standard.photos.length}` }));
     expect(main()).toHaveAttribute("src", standard.photos[1].src);
-    expect(screen.getByRole("button", { name: /Show photo 2/ })).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("button", { name: /Show photo 2/ })).toHaveAttribute("aria-pressed", "true");
   });
 
   it("resets to the first photo when a different room opens", async () => {
     const { rerender } = render(<RoomModal room={standard} onClose={() => {}} />);
     await userEvent.click(screen.getByRole("button", { name: /Show photo 2/ }));
     rerender(<RoomModal room={deluxe} onClose={() => {}} />);
-    expect(screen.getByRole("button", { name: /Show photo 1/ })).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("button", { name: /Show photo 1/ })).toHaveAttribute("aria-pressed", "true");
   });
 
   it("closes with the close button", async () => {

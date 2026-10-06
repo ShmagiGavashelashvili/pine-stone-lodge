@@ -6,7 +6,7 @@ import { sectionHref } from "@/lib/sections";
 
 export function CtaBanner() {
   return (
-    <section className="relative isolate overflow-hidden py-28 text-center text-white md:py-44">
+    <section className="focus-light relative isolate overflow-hidden py-28 text-center text-white md:py-44">
       <Image
         src={photos.cta.src}
         alt={photos.cta.alt}

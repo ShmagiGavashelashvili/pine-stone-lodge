@@ -55,8 +55,12 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
         open={current !== null}
         onClose={close}
         label="Photo viewer"
-        className="m-0 h-svh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-black/90"
+        className="focus-light m-0 h-svh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-black/90"
       >
+        {/* always mounted so screen readers announce text changes, not just a new node */}
+        <p className="sr-only" aria-live="polite">
+          {current && index !== null ? `Photo ${index + 1} of ${photos.length}: ${current.alt}` : ""}
+        </p>
         {current && (
           <div className="relative flex h-full w-full items-center justify-center p-4 md:p-12">
             <Image

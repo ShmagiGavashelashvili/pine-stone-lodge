@@ -3,7 +3,7 @@
 import { Minus, Plus } from "lucide-react";
 import { useId, useState } from "react";
 import type { SyntheticEvent } from "react";
-import { inputClass, stepperClass } from "@/constants/styles";
+import { fieldBorder, inputClass, stepperClass } from "@/constants/styles";
 import { SECTION } from "@/constants/sections";
 import { MIN_GUESTS } from "@/constants/stay";
 import { pluralize } from "@/lib/format";
@@ -47,7 +47,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
       onSubmit={onSubmit}
       noValidate
       aria-label="Check availability"
-      className="w-full rounded-2xl bg-background/95 p-4 shadow-2xl backdrop-blur md:p-5"
+      className="w-full rounded-2xl bg-background/95 [&_:focus-visible]:outline-pine p-4 shadow-2xl backdrop-blur md:p-5"
     >
       <div className="grid gap-4 md:grid-cols-[1fr_1fr_0.7fr_auto] md:items-end">
         <div>
@@ -101,7 +101,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
           <div
             role="group"
             aria-labelledby={`${id}-guests-label`}
-            className="flex items-center justify-between rounded-lg border border-stone bg-white px-1.5 py-1.5"
+            className={`flex items-center justify-between rounded-lg border ${fieldBorder} bg-white px-1.5 py-1.5`}
           >
             <button
               type="button"

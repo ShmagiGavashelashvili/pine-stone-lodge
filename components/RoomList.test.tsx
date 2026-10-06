@@ -56,10 +56,12 @@ describe("RoomList", () => {
   it("dims rooms that cannot sleep the party and explains why", () => {
     const { card } = setup({ checkIn: "2030-03-01", checkOut: "2030-03-03", guests: 3 });
     const standard = card("Standard");
-    expect(standard).toHaveClass("opacity-60");
+    expect(standard).toHaveClass("bg-stone/60");
     expect(within(standard).getByText("Sleeps up to 2 guests")).toBeInTheDocument();
     expect(within(standard).queryByText(/for 2 nights/)).not.toBeInTheDocument();
-    expect(card("Deluxe")).not.toHaveClass("opacity-60");
+    expect(standard).not.toHaveClass("bg-background");
+    expect(card("Deluxe")).not.toHaveClass("bg-stone/60");
+    expect(card("Deluxe")).toHaveClass("bg-background");
   });
 
   it("opens the details modal for the chosen room", async () => {

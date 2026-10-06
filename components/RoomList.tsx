@@ -33,8 +33,8 @@ export function RoomList({ rooms }: { rooms: Room[] }) {
             <li key={room.id}>
               <Reveal delay={i * 0.1} className="h-full">
                 <article
-                  className={`group flex h-full flex-col overflow-hidden rounded-2xl bg-background shadow-sm transition ${
-                    fits ? "" : "opacity-60"
+                  className={`group flex h-full flex-col overflow-hidden rounded-2xl shadow-sm transition ${
+                    fits ? "bg-background" : "bg-stone/60"
                   }`}
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
@@ -69,7 +69,7 @@ export function RoomList({ rooms }: { rooms: Room[] }) {
                           </p>
                         )}
                         {!fits && (
-                          <p className="text-sm text-red-700">Sleeps up to {room.maxGuests} guests</p>
+                          <p className="text-sm font-medium text-red-700">Sleeps up to {room.maxGuests} guests</p>
                         )}
                       </div>
                       <button
