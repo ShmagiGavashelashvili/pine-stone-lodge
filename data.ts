@@ -1,13 +1,3 @@
-import {
-  Car,
-  Flame,
-  Mountain,
-  Sparkles,
-  Utensils,
-  Wifi,
-  Coffee,
-  Snowflake,
-} from "lucide-react";
 import type {
   Amenity,
   NavLink,
@@ -16,6 +6,8 @@ import type {
   Stat,
   Testimonial,
 } from "./types";
+import { SECTION } from "@/constants/sections";
+import { sectionHref } from "@/lib/sections";
 
 export const hotel = {
   name: "Pine & Stone Lodge",
@@ -24,17 +16,17 @@ export const hotel = {
   email: "stay@pineandstone.example",
   coordinates: { lat: 47.2086, lng: 10.1409 },
   social: [
-    { label: "Instagram", href: "https://instagram.com" },
-    { label: "Facebook", href: "https://facebook.com" },
-    { label: "X", href: "https://x.com" },
+    { network: "instagram", label: "Instagram", href: "https://instagram.com" },
+    { network: "facebook", label: "Facebook", href: "https://facebook.com" },
+    { network: "x", label: "X", href: "https://x.com" },
   ],
 } as const;
 
 export const navLinks: NavLink[] = [
-  { label: "Rooms", href: "#rooms" },
-  { label: "Amenities", href: "#amenities" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "#contact" },
+  { label: "Rooms", href: sectionHref(SECTION.rooms) },
+  { label: "Amenities", href: sectionHref(SECTION.amenities) },
+  { label: "Gallery", href: sectionHref(SECTION.gallery) },
+  { label: "Contact", href: sectionHref(SECTION.contact) },
 ];
 
 export const stats: Stat[] = [
@@ -129,14 +121,14 @@ export const rooms: Room[] = [
 ];
 
 export const amenities: Amenity[] = [
-  { id: "spa", label: "Spa", description: "Sauna, steam room and massages", icon: Sparkles },
-  { id: "restaurant", label: "Restaurant", description: "Alpine seasonal dining", icon: Utensils },
-  { id: "wifi", label: "Free Wi-Fi", description: "Fast and reliable throughout", icon: Wifi },
-  { id: "trails", label: "Hiking Trails", description: "Marked trails from the door", icon: Mountain },
-  { id: "fireplace", label: "Fireplace", description: "A fire lit in the lounge daily", icon: Flame },
-  { id: "parking", label: "Parking", description: "Free covered parking", icon: Car },
-  { id: "breakfast", label: "Breakfast", description: "Fresh and local, every morning", icon: Coffee },
-  { id: "ski", label: "Ski Storage", description: "Heated boot and ski room", icon: Snowflake },
+  { id: "spa", label: "Spa", description: "Sauna, steam room and massages", icon: "spa" },
+  { id: "restaurant", label: "Restaurant", description: "Alpine seasonal dining", icon: "restaurant" },
+  { id: "wifi", label: "Free Wi-Fi", description: "Fast and reliable throughout", icon: "wifi" },
+  { id: "trails", label: "Hiking Trails", description: "Marked trails from the door", icon: "trails" },
+  { id: "fireplace", label: "Fireplace", description: "A fire lit in the lounge daily", icon: "fireplace" },
+  { id: "parking", label: "Parking", description: "Free covered parking", icon: "parking" },
+  { id: "breakfast", label: "Breakfast", description: "Fresh and local, every morning", icon: "breakfast" },
+  { id: "ski", label: "Ski Storage", description: "Heated boot and ski room", icon: "ski" },
 ];
 
 export const galleryPhotos: Photo[] = [

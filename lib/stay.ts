@@ -1,11 +1,11 @@
+import { MIN_GUESTS } from "@/constants/stay";
+import { pluralize } from "@/lib/format";
 import type { Room, Stay } from "@/types";
 
 /**
  * The Stay module: what makes a stay valid and what it costs.
  * Pure functions over ISO date strings (YYYY-MM-DD); the clock is always passed in.
  */
-
-export const MIN_GUESTS = 1;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -23,7 +23,7 @@ export interface StayErrors {
 
 export type StayValidation = { ok: true; stay: Stay } | { ok: false; errors: StayErrors };
 
-export interface StayQuote {
+export interface Quote {
   nights: number;
   total: number;
   fits: boolean;
@@ -93,7 +93,7 @@ export function nextCheckOut(checkIn: string, checkOut: string): string {
   return checkIn && checkOut && checkOut <= checkIn ? "" : checkOut;
 }
 
-export function quote(stay: Stay, room: Room): StayQuote {
+export function quote(stay: Stay, room: Room): Quote {
   const nights = nightsBetween(stay.checkIn, stay.checkOut);
   return { nights, total: nights * room.pricePerNight, fits: stay.guests <= room.maxGuests };
 }
@@ -102,6 +102,5 @@ export function describeStay(stay: Stay): string {
   const short = (value: string) =>
     parseISO(value).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   const nights = nightsBetween(stay.checkIn, stay.checkOut);
-  const plural = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
-  return `${short(stay.checkIn)} – ${short(stay.checkOut)} · ${plural(nights, "night")} · ${plural(stay.guests, "guest")}`;
+  return `${short(stay.checkIn)} – ${short(stay.checkOut)} · ${pluralize(nights, "night")} · ${pluralize(stay.guests, "guest")}`;
 }

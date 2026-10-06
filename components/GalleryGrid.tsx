@@ -1,31 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { Photo } from "@/types";
+import { ModalDialog } from "./ModalDialog";
 
 export function GalleryGrid({ photos }: { photos: Photo[] }) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
 
-  const open = (i: number) => {
-    setIndex(i);
-    dialogRef.current?.showModal();
-  };
-
-  const isOpen = index !== null;
-  useEffect(() => {
-    if (!isOpen) return;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isOpen]);
-
-  const close = useCallback(() => {
-    dialogRef.current?.close();
-  }, []);
+  const close = useCallback(() => setIndex(null), []);
 
   const step = useCallback(
     (dir: 1 | -1) => setIndex((i) => (i === null ? i : (i + dir + photos.length) % photos.length)),
@@ -51,7 +35,7 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
           <li key={photo.src}>
             <button
               type="button"
-              onClick={() => open(i)}
+              onClick={() => setIndex(i)}
               aria-label={`Open photo: ${photo.alt}`}
               className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl"
             >
@@ -67,13 +51,10 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
         ))}
       </ul>
 
-      <dialog
-        ref={dialogRef}
-        aria-label="Photo viewer"
-        onClose={() => setIndex(null)}
-        onClick={(e) => {
-          if (e.target === dialogRef.current) close();
-        }}
+      <ModalDialog
+        open={current !== null}
+        onClose={close}
+        label="Photo viewer"
         className="m-0 h-svh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-black/90"
       >
         {current && (
@@ -113,7 +94,7 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
             </button>
           </div>
         )}
-      </dialog>
+      </ModalDialog>
     </>
   );
 }

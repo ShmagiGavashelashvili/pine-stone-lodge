@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { photos } from "@/data";
 import { Reveal } from "./Reveal";
+import { SECTION } from "@/constants/sections";
+import { sectionHref } from "@/lib/sections";
 
 export function CtaBanner() {
   return (
@@ -19,7 +21,7 @@ export function CtaBanner() {
           Twelve rooms, one fire, and a view you won&apos;t forget.
         </p>
         <a
-          href="#booking"
+          href={sectionHref(SECTION.booking)}
           className="mt-8 inline-block rounded-full bg-clay px-8 py-4 font-semibold text-white transition hover:bg-clay/90"
         >
           Book Your Stay

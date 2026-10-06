@@ -1,18 +1,20 @@
 import Image from "next/image";
 import { Star } from "lucide-react";
+import { REVIEWS_LIST_ID } from "@/constants/ids";
 import { testimonials } from "@/data";
 import { CarouselControls } from "./CarouselControls";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
+import { SECTION } from "@/constants/sections";
 
 export function Testimonials() {
   return (
-    <section id="reviews" className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-32">
+    <section id={SECTION.reviews} className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-32">
       <SectionHeading eyebrow="Guest reviews" title="Kind words from our guests" />
       <Reveal>
         {/* Swipeable scroll-snap carousel on mobile, 3-column grid from md up. */}
         <ul
-          id="reviews-list"
+          id={REVIEWS_LIST_ID}
           aria-label="Guest reviews"
           tabIndex={0}
           className="-mx-5 flex focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 md:pb-0"
@@ -48,7 +50,7 @@ export function Testimonials() {
             </li>
           ))}
         </ul>
-        <CarouselControls targetId="reviews-list" count={testimonials.length} />
+        <CarouselControls targetId={REVIEWS_LIST_ID} count={testimonials.length} />
       </Reveal>
     </section>
   );

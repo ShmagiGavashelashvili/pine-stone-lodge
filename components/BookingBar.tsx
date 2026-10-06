@@ -2,16 +2,16 @@
 
 import { Minus, Plus } from "lucide-react";
 import { useId, useState } from "react";
-import type { FormEvent } from "react";
-import { MIN_GUESTS, minCheckOut, nextCheckOut, today, validate } from "@/lib/stay";
+import type { SyntheticEvent } from "react";
+import { inputClass, stepperClass } from "@/constants/styles";
+import { SECTION } from "@/constants/sections";
+import { MIN_GUESTS } from "@/constants/stay";
+import { pluralize } from "@/lib/format";
+import { goToSection } from "@/lib/sections";
+import { minCheckOut, nextCheckOut, today, validate } from "@/lib/stay";
 import type { StayErrors } from "@/lib/stay";
-import { useBooking } from "./BookingProvider";
-
-const stepperClass =
-  "flex h-9 w-9 items-center justify-center rounded-md text-pine transition hover:bg-stone focus-visible:outline-2 focus-visible:outline-pine disabled:opacity-30 disabled:hover:bg-transparent";
-
-const inputClass =
-  "w-full rounded-lg border border-stone bg-white px-3 py-3 text-ink outline-none transition focus:border-pine focus:ring-2 focus:ring-pine/30";
+import { useBooking } from "@/hooks/useBooking";
+import { FieldError } from "./FieldError";
 
 export function BookingBar({ maxGuests }: { maxGuests: number }) {
   const id = useId();
@@ -29,7 +29,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
     setErrors({});
   }
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  function onSubmit(e: SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
     const result = validate({ checkIn, checkOut, guests }, { today: todayISO, maxGuests });
     if (!result.ok) {
@@ -38,12 +38,12 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
     }
     setErrors({});
     setBooking(result.stay);
-    document.getElementById("rooms")?.scrollIntoView({ behavior: "smooth" });
+    goToSection(SECTION.rooms);
   }
 
   return (
     <form
-      id="booking"
+      id={SECTION.booking}
       onSubmit={onSubmit}
       noValidate
       aria-label="Check availability"
@@ -57,6 +57,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
           <input
             id={`${id}-in`}
             name="checkIn"
+            data-autofocus
             type="date"
             min={todayISO}
             value={checkIn}
@@ -66,9 +67,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
             className={inputClass}
           />
           {errors.checkIn && (
-            <p id={`${id}-in-err`} role="alert" className="mt-1 text-sm text-red-700">
-              {errors.checkIn}
-            </p>
+            <FieldError id={`${id}-in-err`}>{errors.checkIn}</FieldError>
           )}
         </div>
 
@@ -91,9 +90,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
             className={inputClass}
           />
           {errors.checkOut && (
-            <p id={`${id}-out-err`} role="alert" className="mt-1 text-sm text-red-700">
-              {errors.checkOut}
-            </p>
+            <FieldError id={`${id}-out-err`}>{errors.checkOut}</FieldError>
           )}
         </div>
 
@@ -116,7 +113,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
               <Minus size={18} aria-hidden />
             </button>
             <span aria-live="polite" className="select-none px-2 text-ink">
-              {guests} {guests === 1 ? "guest" : "guests"}
+              {pluralize(guests, "guest")}
             </span>
             <button
               type="button"
@@ -129,9 +126,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
             </button>
           </div>
           {errors.guests && (
-            <p role="alert" className="mt-1 text-sm text-red-700">
-              {errors.guests}
-            </p>
+            <FieldError>{errors.guests}</FieldError>
           )}
         </div>
 

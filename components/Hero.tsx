@@ -2,10 +2,11 @@ import Image from "next/image";
 import { photos, rooms } from "@/data";
 import { maxGuests } from "@/lib/stay";
 import { BookingBar } from "./BookingBar";
+import { SECTION } from "@/constants/sections";
 
 export function Hero() {
   return (
-    <section id="top" className="relative flex min-h-svh flex-col text-white">
+    <section id={SECTION.top} className="relative flex min-h-svh flex-col text-white">
       <Image
         src={photos.hero.src}
         alt={photos.hero.alt}

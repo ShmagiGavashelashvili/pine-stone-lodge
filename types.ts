@@ -1,5 +1,3 @@
-import type { LucideIcon } from "lucide-react";
-
 export interface Photo {
   src: string;
   alt: string;
@@ -24,7 +22,7 @@ export interface Amenity {
   id: string;
   label: string;
   description: string;
-  icon: LucideIcon;
+  icon: AmenityIcon;
 }
 
 export interface Testimonial {
@@ -51,3 +49,15 @@ export interface Stay {
   checkOut: string;
   guests: number;
 }
+
+export type AmenityIcon =
+  | "spa"
+  | "restaurant"
+  | "wifi"
+  | "trails"
+  | "fireplace"
+  | "parking"
+  | "breakfast"
+  | "ski";
+
+export type SocialNetwork = "instagram" | "facebook" | "x";

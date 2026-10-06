@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { photos, stats } from "@/data";
 import { Reveal } from "./Reveal";
+import { SECTION } from "@/constants/sections";
 
 export function About() {
   return (
-    <section id="about" className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-32">
+    <section id={SECTION.about} className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-32">
       <div className="grid items-center gap-12 md:grid-cols-2 md:gap-20">
         <Reveal>
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-clay">Our story</p>

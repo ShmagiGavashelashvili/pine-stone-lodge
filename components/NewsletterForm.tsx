@@ -1,13 +1,10 @@
 "use client";
 
-import { useActionState, useId } from "react";
 import { subscribeNewsletter } from "@/app/actions";
-import { initialFormState } from "@/lib/forms";
+import { useServerForm } from "@/hooks/useServerForm";
 
 export function NewsletterForm() {
-  const id = useId();
-  const [state, action, pending] = useActionState(subscribeNewsletter, initialFormState);
-  const error = state.errors.email;
+  const { state, pending, formRef, formAction, field, labelFor, error } = useServerForm(subscribeNewsletter);
 
   if (state.status === "success") {
     return (
@@ -18,20 +15,17 @@ export function NewsletterForm() {
   }
 
   return (
-    <form action={action} noValidate>
-      <label htmlFor={id} className="sr-only">
+    <form ref={formRef} action={formAction} noValidate>
+      <label htmlFor={labelFor("email")} className="sr-only">
         Email address
       </label>
       <div className="flex gap-2">
         <input
-          id={id}
-          name="email"
           type="email"
           autoComplete="email"
           placeholder="you@example.com"
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? `${id}-err` : undefined}
           className="min-w-0 flex-1 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-white placeholder:text-white/70 outline-none focus:border-white"
+          {...field("email")}
         />
         <button
           type="submit"
@@ -41,11 +35,7 @@ export function NewsletterForm() {
           {pending ? "…" : "Subscribe"}
         </button>
       </div>
-      {error && (
-        <p id={`${id}-err`} role="alert" className="mt-2 text-sm text-red-300">
-          {error}
-        </p>
-      )}
+      {error("email", "text-red-300")}
     </form>
   );
 }

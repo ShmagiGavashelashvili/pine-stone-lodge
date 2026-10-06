@@ -3,9 +3,10 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Maximize2, Users } from "lucide-react";
+import { pluralize } from "@/lib/format";
 import { describeStay, quote } from "@/lib/stay";
 import type { Room } from "@/types";
-import { useBooking } from "./BookingProvider";
+import { useBooking } from "@/hooks/useBooking";
 import { Reveal } from "./Reveal";
 import { RoomModal } from "./RoomModal";
 
@@ -26,9 +27,8 @@ export function RoomList({ rooms }: { rooms: Room[] }) {
 
       <ul className="grid gap-8 md:grid-cols-3">
         {rooms.map((room, i) => {
-          const priced = booking ? quote(booking, room) : null;
-          const fits = priced ? priced.fits : true;
-          const nights = priced?.nights ?? 0;
+          const roomQuote = booking ? quote(booking, room) : null;
+          const fits = roomQuote?.fits ?? true;
           return (
             <li key={room.id}>
               <Reveal delay={i * 0.1} className="h-full">
@@ -63,9 +63,9 @@ export function RoomList({ rooms }: { rooms: Room[] }) {
                           ${room.pricePerNight}
                           <span className="font-sans text-sm text-ink/75"> / night</span>
                         </p>
-                        {priced && fits && nights > 0 && (
+                        {roomQuote && fits && roomQuote.nights > 0 && (
                           <p className="text-sm text-pine">
-                            ${priced.total} for {nights} {nights === 1 ? "night" : "nights"}
+                            ${roomQuote.total} for {pluralize(roomQuote.nights, "night")}
                           </p>
                         )}
                         {!fits && (

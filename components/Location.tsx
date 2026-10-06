@@ -3,16 +3,12 @@ import { directions, hotel } from "@/data";
 import { ContactForm } from "./ContactForm";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
-
-const { lat, lng } = hotel.coordinates;
-const delta = 0.03;
-const mapSrc =
-  `https://www.openstreetmap.org/export/embed.html?bbox=${lng - delta},${lat - delta / 2},${lng + delta},${lat + delta / 2}` +
-  `&layer=mapnik&marker=${lat},${lng}`;
+import { mapEmbedSrc } from "@/lib/map";
+import { SECTION } from "@/constants/sections";
 
 export function Location() {
   return (
-    <section id="contact" className="bg-stone/40 py-20 md:py-32">
+    <section id={SECTION.contact} className="bg-stone/40 py-20 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHeading
           eyebrow="Location & contact"
@@ -25,7 +21,7 @@ export function Location() {
             <div className="overflow-hidden rounded-2xl bg-stone">
               <iframe
                 title={`Map showing the location of ${hotel.name}`}
-                src={mapSrc}
+                src={mapEmbedSrc(hotel.coordinates)}
                 loading="lazy"
                 referrerPolicy="no-referrer"
                 className="h-72 w-full border-0 md:h-96"

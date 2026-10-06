@@ -1,24 +1,12 @@
 "use client";
 
-import { useActionState, useEffect, useId, useRef } from "react";
 import { CheckCircle2 } from "lucide-react";
+import { fieldClass } from "@/constants/styles";
 import { submitContact } from "@/app/actions";
-import { initialFormState } from "@/lib/forms";
-
-const fieldClass =
-  "w-full rounded-lg border bg-white px-4 py-3 text-ink outline-none transition focus:border-pine focus:ring-2 focus:ring-pine/30";
+import { useServerForm } from "@/hooks/useServerForm";
 
 export function ContactForm() {
-  const id = useId();
-  const [state, action, pending] = useActionState(submitContact, initialFormState);
-  const formRef = useRef<HTMLFormElement>(null);
-
-  // After a failed submit, move focus to the first invalid field.
-  useEffect(() => {
-    if (state.status === "error") {
-      formRef.current?.querySelector<HTMLElement>("[aria-invalid='true']")?.focus();
-    }
-  }, [state]);
+  const { state, pending, formRef, formAction, field, labelFor, error } = useServerForm(submitContact);
 
   if (state.status === "success") {
     return (
@@ -30,42 +18,29 @@ export function ContactForm() {
     );
   }
 
-  const field = (name: "name" | "email" | "message") => ({
-    id: `${id}-${name}`,
-    name,
-    "aria-invalid": Boolean(state.errors[name]),
-    "aria-describedby": state.errors[name] ? `${id}-${name}-err` : undefined,
-    className: `${fieldClass} ${state.errors[name] ? "border-red-600" : "border-stone"}`,
-  });
-
-  const error = (name: string) =>
-    state.errors[name] ? (
-      <p id={`${id}-${name}-err`} role="alert" className="mt-1 text-sm text-red-700">
-        {state.errors[name]}
-      </p>
-    ) : null;
+  const className = (name: string) => `${fieldClass} ${state.errors[name] ? "border-red-600" : "border-stone"}`;
 
   return (
-    <form ref={formRef} action={action} noValidate className="space-y-5 rounded-2xl bg-white p-6 md:p-8">
+    <form ref={formRef} action={formAction} noValidate className="space-y-5 rounded-2xl bg-white p-6 md:p-8">
       <div>
-        <label htmlFor={`${id}-name`} className="mb-1.5 block text-sm font-semibold text-pine">
+        <label htmlFor={labelFor("name")} className="mb-1.5 block text-sm font-semibold text-pine">
           Name
         </label>
-        <input type="text" autoComplete="name" {...field("name")} />
+        <input type="text" autoComplete="name" className={className("name")} {...field("name")} />
         {error("name")}
       </div>
       <div>
-        <label htmlFor={`${id}-email`} className="mb-1.5 block text-sm font-semibold text-pine">
+        <label htmlFor={labelFor("email")} className="mb-1.5 block text-sm font-semibold text-pine">
           Email
         </label>
-        <input type="email" autoComplete="email" {...field("email")} />
+        <input type="email" autoComplete="email" className={className("email")} {...field("email")} />
         {error("email")}
       </div>
       <div>
-        <label htmlFor={`${id}-message`} className="mb-1.5 block text-sm font-semibold text-pine">
+        <label htmlFor={labelFor("message")} className="mb-1.5 block text-sm font-semibold text-pine">
           Message
         </label>
-        <textarea rows={5} {...field("message")} />
+        <textarea rows={5} className={className("message")} {...field("message")} />
         {error("message")}
       </div>
       {state.status === "error" && (

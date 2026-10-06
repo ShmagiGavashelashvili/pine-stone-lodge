@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { hotel, navLinks } from "@/data";
+import { SECTION } from "@/constants/sections";
+import { sectionHref } from "@/lib/sections";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -38,7 +40,7 @@ export function Navbar() {
         aria-label="Main"
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20 md:px-8"
       >
-        <a href="#top" className="font-serif text-xl tracking-tight md:text-2xl">
+        <a href={sectionHref(SECTION.top)} className="font-serif text-xl tracking-tight md:text-2xl">
           {hotel.name}
         </a>
 
@@ -52,7 +54,7 @@ export function Navbar() {
           ))}
           <li>
             <a
-              href="#booking"
+              href={sectionHref(SECTION.booking)}
               className="rounded-full bg-clay px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-clay/90"
             >
               Book Now
@@ -88,7 +90,7 @@ export function Navbar() {
             ))}
           </ul>
           <a
-            href="#booking"
+            href={sectionHref(SECTION.booking)}
             onClick={() => setOpen(false)}
             className="mt-5 block rounded-full bg-clay py-3 text-center font-semibold text-white"
           >

@@ -52,12 +52,11 @@ describe("validate", () => {
     expect(result).toMatchObject({ ok: false, errors: { checkOut: "Check-out must be after check-in." } });
   });
 
-  it("rejects a guest count outside the bounds", () => {
-    expect(validate({ checkIn: "2026-10-10", checkOut: "2026-10-12", guests: 0 }, LIMITS)).toMatchObject({
-      ok: false,
-      errors: { guests: "Choose between 1 and 4 guests." },
-    });
-    expect(validate({ checkIn: "2026-10-10", checkOut: "2026-10-12", guests: 5 }, LIMITS)).toMatchObject({
+  it.each([
+    ["below the minimum", 0],
+    ["above the maximum", 5],
+  ])("rejects a guest count %s", (_label, guests) => {
+    expect(validate({ checkIn: "2026-10-10", checkOut: "2026-10-12", guests }, LIMITS)).toMatchObject({
       ok: false,
       errors: { guests: "Choose between 1 and 4 guests." },
     });

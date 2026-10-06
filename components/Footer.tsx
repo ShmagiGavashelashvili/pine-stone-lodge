@@ -1,9 +1,7 @@
 import { Mail, Phone } from "lucide-react";
 import { hotel } from "@/data";
+import { socialIcons } from "./icons";
 import { NewsletterForm } from "./NewsletterForm";
-import { FacebookIcon, InstagramIcon, XIcon } from "./SocialIcons";
-
-const socialIcons = { Instagram: InstagramIcon, Facebook: FacebookIcon, X: XIcon } as const;
 
 export function Footer() {
   return (
@@ -32,7 +30,7 @@ export function Footer() {
           <p className="font-semibold">Follow us</p>
           <ul className="mt-4 flex gap-3">
             {hotel.social.map((s) => {
-              const Icon = socialIcons[s.label];
+              const Icon = socialIcons[s.network];
               return (
                 <li key={s.label}>
                   <a

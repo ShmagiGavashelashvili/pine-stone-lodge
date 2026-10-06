@@ -1,6 +1,6 @@
 import { About } from "@/components/About";
 import { Amenities } from "@/components/Amenities";
-import { BookingProvider } from "@/components/BookingProvider";
+import { BookingProvider } from "@/context/BookingContext";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery";
