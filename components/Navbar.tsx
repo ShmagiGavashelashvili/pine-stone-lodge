@@ -39,10 +39,16 @@ export function Navbar() {
     const onResize = (e: MediaQueryListEvent) => {
       if (e.matches) setOpen(false);
     };
+    // Tapping anywhere outside the header (menu and toggle included) closes the menu.
+    const onPointerDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown);
     desktop?.addEventListener("change", onResize);
     return () => {
       window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown);
       desktop?.removeEventListener("change", onResize);
     };
   }, [open]);
