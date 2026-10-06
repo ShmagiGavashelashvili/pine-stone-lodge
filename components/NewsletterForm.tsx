@@ -24,7 +24,7 @@ export function NewsletterForm() {
           type="email"
           autoComplete="email"
           placeholder="you@example.com"
-          className="min-w-0 flex-1 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-white placeholder:text-white/70 outline-none focus:border-white"
+          className="min-w-0 flex-1 rounded-full border border-white/60 bg-white/10 px-5 py-3 text-white placeholder:text-white/70 outline-none focus:border-white focus:ring-2 focus:ring-white"
           {...field("email")}
         />
         <button

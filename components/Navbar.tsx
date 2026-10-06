@@ -1,14 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { hotel, navLinks } from "@/data";
 import { SECTION } from "@/constants/sections";
 import { sectionHref } from "@/lib/sections";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -17,23 +21,39 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useFocusTrap(headerRef, open);
+
   useEffect(() => {
     if (!open) return;
     // Move focus into the menu when it opens.
-    document.querySelector<HTMLElement>("#mobile-menu a")?.focus();
+    menuRef.current?.querySelector<HTMLElement>("a")?.focus();
+    const toggle = toggleRef.current;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggle?.focus();
+      }
+    };
+    // The menu is mobile-only: close it if the viewport grows past the breakpoint.
+    const desktop = window.matchMedia?.("(min-width: 768px)");
+    const onResize = (e: MediaQueryListEvent) => {
+      if (e.matches) setOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    desktop?.addEventListener("change", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      desktop?.removeEventListener("change", onResize);
+    };
   }, [open]);
 
   const solid = scrolled || open;
 
   return (
     <header
+      ref={headerRef}
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        solid ? "bg-background/95 text-ink shadow-sm backdrop-blur" : "bg-transparent text-white"
+        solid ? "bg-background/95 text-ink shadow-sm backdrop-blur" : "focus-light bg-transparent text-white"
       }`}
     >
       <nav
@@ -63,6 +83,7 @@ export function Navbar() {
         </ul>
 
         <button
+          ref={toggleRef}
           type="button"
           className="-mr-2 p-2 md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -75,7 +96,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-stone bg-background px-5 pb-6 pt-2 text-ink md:hidden">
+        <div id="mobile-menu" ref={menuRef} className="border-t border-stone bg-background px-5 pb-6 pt-2 text-ink md:hidden">
           <ul className="flex flex-col">
             {navLinks.map((link) => (
               <li key={link.href}>

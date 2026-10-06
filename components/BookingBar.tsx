@@ -3,7 +3,7 @@
 import { Minus, Plus } from "lucide-react";
 import { useId, useState } from "react";
 import type { SyntheticEvent } from "react";
-import { inputClass, stepperClass } from "@/constants/styles";
+import { fieldBorder, inputClass, stepperClass } from "@/constants/styles";
 import { SECTION } from "@/constants/sections";
 import { MIN_GUESTS } from "@/constants/stay";
 import { pluralize } from "@/lib/format";
@@ -47,9 +47,9 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
       onSubmit={onSubmit}
       noValidate
       aria-label="Check availability"
-      className="w-full rounded-2xl bg-background/95 p-4 shadow-2xl backdrop-blur md:p-5"
+      className="w-full rounded-2xl bg-background/95 [&_:focus-visible]:outline-pine p-4 shadow-2xl backdrop-blur md:p-5"
     >
-      <div className="grid gap-4 md:grid-cols-[1fr_1fr_0.7fr_auto] md:items-end">
+      <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto] md:items-end">
         <div>
           <label htmlFor={`${id}-in`} className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-pine">
             Check-in
@@ -101,7 +101,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
           <div
             role="group"
             aria-labelledby={`${id}-guests-label`}
-            className="flex items-center justify-between rounded-lg border border-stone bg-white px-1.5 py-1.5"
+            className={`flex items-center justify-between rounded-lg border ${fieldBorder} bg-white px-1.5 py-1.5`}
           >
             <button
               type="button"
@@ -112,7 +112,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
             >
               <Minus size={18} aria-hidden />
             </button>
-            <span aria-live="polite" className="select-none px-2 text-ink">
+            <span aria-live="polite" className="min-w-[5.5rem] select-none whitespace-nowrap px-2 text-center text-ink">
               {pluralize(guests, "guest")}
             </span>
             <button
@@ -132,7 +132,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
 
         <button
           type="submit"
-          className="rounded-lg bg-pine px-6 py-3 font-semibold text-white transition hover:bg-pine-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+          className="whitespace-nowrap rounded-lg bg-pine px-6 py-3 font-semibold text-white transition hover:bg-pine-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
         >
           Check Availability
         </button>

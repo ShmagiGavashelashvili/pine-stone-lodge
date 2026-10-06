@@ -55,7 +55,7 @@ function RoomDetails({ room, onClose }: { room: Room; onClose: () => void }) {
                 type="button"
                 onClick={() => setActive(i)}
                 aria-label={`Show photo ${i + 1} of ${room.photos.length}`}
-                aria-current={i === active}
+                aria-pressed={i === active}
                 className={`relative block aspect-[4/3] w-full overflow-hidden rounded-lg ring-2 transition ${
                   i === active ? "ring-pine" : "ring-transparent opacity-70 hover:opacity-100"
                 }`}

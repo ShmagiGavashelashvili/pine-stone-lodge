@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle2 } from "lucide-react";
-import { fieldClass } from "@/constants/styles";
+import { fieldBorder, fieldClass } from "@/constants/styles";
 import { submitContact } from "@/app/actions";
 import { useServerForm } from "@/hooks/useServerForm";
 
@@ -18,7 +18,7 @@ export function ContactForm() {
     );
   }
 
-  const className = (name: string) => `${fieldClass} ${state.errors[name] ? "border-red-600" : "border-stone"}`;
+  const className = (name: string) => `${fieldClass} ${state.errors[name] ? "border-red-600" : fieldBorder}`;
 
   return (
     <form ref={formRef} action={formAction} noValidate className="space-y-5 rounded-2xl bg-white p-6 md:p-8">

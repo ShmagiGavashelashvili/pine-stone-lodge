@@ -5,7 +5,7 @@ import { NewsletterForm } from "./NewsletterForm";
 
 export function Footer() {
   return (
-    <footer className="bg-pine-dark text-white">
+    <footer className="focus-light bg-pine-dark text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-3 md:px-8">
         <div>
           <p className="font-serif text-2xl">{hotel.name}</p>
@@ -27,7 +27,7 @@ export function Footer() {
         </div>
 
         <div>
-          <p className="font-semibold">Follow us</p>
+          <h2 className="font-semibold">Follow us</h2>
           <ul className="mt-4 flex gap-3">
             {hotel.social.map((s) => {
               const Icon = socialIcons[s.network];
@@ -35,10 +35,10 @@ export function Footer() {
                 <li key={s.label}>
                   <a
                     href={s.href}
-                    aria-label={s.label}
+                    aria-label={`${s.label} (opens in new tab)`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 transition hover:bg-white/10"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/60 transition hover:bg-white/10"
                   >
                     <Icon size={20} aria-hidden />
                   </a>
@@ -49,7 +49,7 @@ export function Footer() {
         </div>
 
         <div>
-          <p className="font-semibold">Mountain news, once a month</p>
+          <h2 className="font-semibold">Mountain news, once a month</h2>
           <p className="mb-4 mt-1 text-sm text-white/80">Seasonal offers and trail tips. No spam.</p>
           <NewsletterForm />
         </div>
@@ -57,8 +57,8 @@ export function Footer() {
 
       <div className="border-t border-white/10 px-5 py-6 text-center text-sm text-white/75">
         © {new Date().getFullYear()} {hotel.name}. A portfolio demo project. Photography from{" "}
-        <a href="https://unsplash.com" className="underline">
-          Unsplash
+        <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer" className="underline">
+          Unsplash<span className="sr-only"> (opens in new tab)</span>
         </a>
         .
       </div>

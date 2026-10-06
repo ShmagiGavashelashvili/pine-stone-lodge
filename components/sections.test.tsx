@@ -136,7 +136,7 @@ describe("Footer", () => {
   it("opens each social link safely in a new tab", () => {
     render(<Footer />);
     for (const s of hotel.social) {
-      const link = screen.getByRole("link", { name: s.label });
+      const link = screen.getByRole("link", { name: `${s.label} (opens in new tab)` });
       expect(link).toHaveAttribute("href", s.href);
       expect(link).toHaveAttribute("target", "_blank");
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
