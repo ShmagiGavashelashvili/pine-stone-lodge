@@ -14,6 +14,18 @@ import { useBooking } from "@/hooks/useBooking";
 import { FieldError } from "./FieldError";
 
 // From md the error floats under its field, so showing it never moves the row (the bar reserves room for two lines below).
+// iOS Safari sizes date inputs from the native widget (overflowing the card) and renders them blank when empty.
+const dateInputClass =
+  "block h-12 min-w-0 max-w-full appearance-none text-left [&::-webkit-date-and-time-value]:min-h-[1.5em] [&::-webkit-date-and-time-value]:text-left";
+
+function DatePlaceholder({ show }: { show: boolean }) {
+  return show ? (
+    <span aria-hidden className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-ink/50 md:hidden">
+      Select date
+    </span>
+  ) : null;
+}
+
 const errorClass = "text-red-700 md:absolute md:left-0 md:top-full md:w-max md:max-w-56";
 
 export function BookingBar({ maxGuests }: { maxGuests: number }) {
@@ -57,18 +69,21 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
           <label htmlFor={`${id}-in`} className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-pine">
             Check-in
           </label>
-          <input
-            id={`${id}-in`}
-            name="checkIn"
-            data-autofocus
-            type="date"
-            min={todayISO}
-            value={checkIn}
-            onChange={(e) => onCheckInChange(e.target.value)}
-            aria-invalid={Boolean(errors.checkIn)}
-            aria-describedby={errors.checkIn ? `${id}-in-err` : undefined}
-            className={`${inputClass} min-w-0 max-w-full`}
-          />
+          <div className="relative">
+            <input
+              id={`${id}-in`}
+              name="checkIn"
+              data-autofocus
+              type="date"
+              min={todayISO}
+              value={checkIn}
+              onChange={(e) => onCheckInChange(e.target.value)}
+              aria-invalid={Boolean(errors.checkIn)}
+              aria-describedby={errors.checkIn ? `${id}-in-err` : undefined}
+              className={`${inputClass} ${dateInputClass}`}
+            />
+            <DatePlaceholder show={!checkIn} />
+          </div>
           {errors.checkIn && (
             <FieldError id={`${id}-in-err`} className={errorClass}>{errors.checkIn}</FieldError>
           )}
@@ -78,20 +93,23 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
           <label htmlFor={`${id}-out`} className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-pine">
             Check-out
           </label>
-          <input
-            id={`${id}-out`}
-            name="checkOut"
-            type="date"
-            min={minCheckOut(checkIn, todayISO)}
-            value={checkOut}
-            onChange={(e) => {
-              setCheckOut(e.target.value);
-              setErrors({});
-            }}
-            aria-invalid={Boolean(errors.checkOut)}
-            aria-describedby={errors.checkOut ? `${id}-out-err` : undefined}
-            className={`${inputClass} min-w-0 max-w-full`}
-          />
+          <div className="relative">
+            <input
+              id={`${id}-out`}
+              name="checkOut"
+              type="date"
+              min={minCheckOut(checkIn, todayISO)}
+              value={checkOut}
+              onChange={(e) => {
+                setCheckOut(e.target.value);
+                setErrors({});
+              }}
+              aria-invalid={Boolean(errors.checkOut)}
+              aria-describedby={errors.checkOut ? `${id}-out-err` : undefined}
+              className={`${inputClass} ${dateInputClass}`}
+            />
+            <DatePlaceholder show={!checkOut} />
+          </div>
           {errors.checkOut && (
             <FieldError id={`${id}-out-err`} className={errorClass}>{errors.checkOut}</FieldError>
           )}
