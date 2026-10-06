@@ -44,7 +44,7 @@ export function Location() {
             </dl>
           </Reveal>
 
-          <Reveal delay={0.15}>
+          <Reveal>
             <ContactForm />
           </Reveal>
         </div>

@@ -13,6 +13,9 @@ import type { StayErrors } from "@/lib/stay";
 import { useBooking } from "@/hooks/useBooking";
 import { FieldError } from "./FieldError";
 
+// From md the error floats under its field, so showing it never moves the row (the bar reserves room for two lines below).
+const errorClass = "text-red-700 md:absolute md:left-0 md:top-full md:w-max md:max-w-56";
+
 export function BookingBar({ maxGuests }: { maxGuests: number }) {
   const id = useId();
   const { setBooking } = useBooking();
@@ -47,10 +50,10 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
       onSubmit={onSubmit}
       noValidate
       aria-label="Check availability"
-      className="w-full rounded-2xl bg-background/95 [&_:focus-visible]:outline-pine p-4 shadow-2xl backdrop-blur md:p-5"
+      className="w-full rounded-2xl bg-background/95 [&_:focus-visible]:outline-pine p-4 shadow-2xl backdrop-blur md:p-5 md:pb-12"
     >
       <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto] md:items-end">
-        <div>
+        <div className="md:relative">
           <label htmlFor={`${id}-in`} className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-pine">
             Check-in
           </label>
@@ -67,11 +70,11 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
             className={inputClass}
           />
           {errors.checkIn && (
-            <FieldError id={`${id}-in-err`}>{errors.checkIn}</FieldError>
+            <FieldError id={`${id}-in-err`} className={errorClass}>{errors.checkIn}</FieldError>
           )}
         </div>
 
-        <div>
+        <div className="md:relative">
           <label htmlFor={`${id}-out`} className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-pine">
             Check-out
           </label>
@@ -90,11 +93,11 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
             className={inputClass}
           />
           {errors.checkOut && (
-            <FieldError id={`${id}-out-err`}>{errors.checkOut}</FieldError>
+            <FieldError id={`${id}-out-err`} className={errorClass}>{errors.checkOut}</FieldError>
           )}
         </div>
 
-        <div>
+        <div className="md:relative">
           <span id={`${id}-guests-label`} className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-pine">
             Guests
           </span>
@@ -126,7 +129,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
             </button>
           </div>
           {errors.guests && (
-            <FieldError>{errors.guests}</FieldError>
+            <FieldError className={errorClass}>{errors.guests}</FieldError>
           )}
         </div>
 

@@ -30,7 +30,7 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+      <ul className="grid grid-cols-2 gap-3 md:gap-4">
         {photos.map((photo, i) => (
           <li key={photo.src}>
             <button
@@ -43,7 +43,7 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 50vw"
+                sizes="(min-width: 1280px) 600px, 50vw"
                 className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
               />
             </button>

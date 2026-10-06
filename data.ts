@@ -46,12 +46,11 @@ export const photos = {
   hero: photo("hero-alpine-sunrise", "Alpine lodge at sunrise above a sea of peaks", 2400, 1600),
   about: photo("about-valley-cabin", "A timber chalet in a green alpine valley", 1400, 2100),
   cta: photo("cta-log-cabin", "Log cabin beneath snow-capped mountains", 2400, 1600),
-  standard: photo("room-standard", "Standard room with stone feature wall and round mirror", 1400, 2100),
+  standard: photo("room-standard", "Standard room with stone feature wall and round mirror", 960, 1440),
   deluxe: photo("room-deluxe", "Deluxe attic room with pine panelling and arched window", 1600, 1067),
   suite: photo("room-suite", "Suite living room with stone fireplace", 1600, 1067),
   stove: photo("cabin-stove", "Cabin lounge with a hanging fireplace and forest views", 1600, 1067),
   stoneFireplace: photo("cabin-stone-fireplace", "Log-walled lounge with a stone fireplace", 1600, 1067),
-  bearPillow: photo("cabin-bear-pillow", "Reading chair by a wood stove", 1600, 1067),
   dining: photo("cabin-dining", "Rustic timber dining nook by a window", 1600, 1067),
   trailMeadow: photo("trail-meadow", "Hiking trail through a mountain meadow", 1600, 1067),
   trailValley: photo("trail-valley", "Trail climbing through pines toward a peak", 1600, 1067),
@@ -68,7 +67,7 @@ export const rooms: Room[] = [
     maxGuests: 2,
     pricePerNight: 180,
     bed: "Queen bed",
-    photos: [photos.standard, photos.bearPillow, photos.stove],
+    photos: [photos.standard, photos.stove],
     features: [
       "Queen bed with linen bedding",
       "Stone feature wall",
@@ -83,12 +82,12 @@ export const rooms: Room[] = [
     name: "Deluxe",
     tagline: "Pine-clad and sun-filled",
     description:
-      "Under a vaulted pine ceiling, an arched window floods the room with morning light. Room for two beds and a reading nook.",
+      "Under a vaulted pine ceiling, an arched window floods the room with morning light. Room for a king bed, a daybed and a reading nook.",
     sizeSqm: 36,
     maxGuests: 3,
     pricePerNight: 260,
-    bed: "King bed + single",
-    photos: [photos.deluxe, photos.dining, photos.bearPillow],
+    bed: "King bed plus daybed",
+    photos: [photos.deluxe, photos.dining],
     features: [
       "King bed plus daybed",
       "Vaulted pine ceiling",
@@ -132,18 +131,10 @@ export const amenities: Amenity[] = [
 ];
 
 export const galleryPhotos: Photo[] = [
-  photos.hero,
-  photos.stove,
   photos.trailMeadow,
-  photos.deluxe,
-  photos.about,
   photos.stoneFireplace,
   photos.trailValley,
-  photos.standard,
   photos.dining,
-  photos.cta,
-  photos.suite,
-  photos.bearPillow,
 ];
 
 export const testimonials: Testimonial[] = [
