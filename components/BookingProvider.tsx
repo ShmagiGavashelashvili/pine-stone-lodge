@@ -2,17 +2,17 @@
 
 import { createContext, useContext, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import type { BookingQuery } from "@/types";
+import type { Stay } from "@/types";
 
 interface BookingContextValue {
-  booking: BookingQuery | null;
-  setBooking: (query: BookingQuery | null) => void;
+  booking: Stay | null;
+  setBooking: (query: Stay | null) => void;
 }
 
 const BookingContext = createContext<BookingContextValue | null>(null);
 
 export function BookingProvider({ children }: { children: ReactNode }) {
-  const [booking, setBooking] = useState<BookingQuery | null>(null);
+  const [booking, setBooking] = useState<Stay | null>(null);
   const value = useMemo(() => ({ booking, setBooking }), [booking]);
   return <BookingContext.Provider value={value}>{children}</BookingContext.Provider>;
 }

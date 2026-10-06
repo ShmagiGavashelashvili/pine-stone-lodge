@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { photos } from "@/data";
+import { photos, rooms } from "@/data";
+import { maxGuests } from "@/lib/stay";
 import { BookingBar } from "./BookingBar";
 
 export function Hero() {
@@ -28,7 +29,7 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto w-full max-w-5xl px-5 pb-8 md:px-8 md:pb-12">
-        <BookingBar />
+        <BookingBar maxGuests={maxGuests(rooms)} />
       </div>
     </section>
   );

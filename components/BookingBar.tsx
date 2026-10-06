@@ -3,16 +3,9 @@
 import { Minus, Plus } from "lucide-react";
 import { useId, useState } from "react";
 import type { FormEvent } from "react";
-import { addDaysISO, todayISO } from "@/lib/dates";
+import { MIN_GUESTS, minCheckOut, nextCheckOut, today, validate } from "@/lib/stay";
+import type { StayErrors } from "@/lib/stay";
 import { useBooking } from "./BookingProvider";
-
-interface Errors {
-  checkIn?: string;
-  checkOut?: string;
-}
-
-const MIN_GUESTS = 1;
-const MAX_GUESTS = 4;
 
 const stepperClass =
   "flex h-9 w-9 items-center justify-center rounded-md text-pine transition hover:bg-stone focus-visible:outline-2 focus-visible:outline-pine disabled:opacity-30 disabled:hover:bg-transparent";
@@ -20,35 +13,31 @@ const stepperClass =
 const inputClass =
   "w-full rounded-lg border border-stone bg-white px-3 py-3 text-ink outline-none transition focus:border-pine focus:ring-2 focus:ring-pine/30";
 
-export function BookingBar() {
+export function BookingBar({ maxGuests }: { maxGuests: number }) {
   const id = useId();
   const { setBooking } = useBooking();
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState(2);
-  const [errors, setErrors] = useState<Errors>({});
+  const [errors, setErrors] = useState<StayErrors>({});
 
-  const today = todayISO();
-  const minCheckOut = checkIn ? addDaysISO(checkIn, 1) : addDaysISO(today, 1);
+  const todayISO = today();
 
   function onCheckInChange(value: string) {
     setCheckIn(value);
-    // Keep check-out valid: it must be after check-in.
-    if (checkOut && value && checkOut <= value) setCheckOut("");
+    setCheckOut((current) => nextCheckOut(value, current));
     setErrors({});
   }
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const next: Errors = {};
-    if (!checkIn) next.checkIn = "Choose a check-in date.";
-    else if (checkIn < today) next.checkIn = "Check-in can't be in the past.";
-    if (!checkOut) next.checkOut = "Choose a check-out date.";
-    else if (checkIn && checkOut <= checkIn) next.checkOut = "Check-out must be after check-in.";
-    setErrors(next);
-    if (Object.keys(next).length > 0) return;
-
-    setBooking({ checkIn, checkOut, guests });
+    const result = validate({ checkIn, checkOut, guests }, { today: todayISO, maxGuests });
+    if (!result.ok) {
+      setErrors(result.errors);
+      return;
+    }
+    setErrors({});
+    setBooking(result.stay);
     document.getElementById("rooms")?.scrollIntoView({ behavior: "smooth" });
   }
 
@@ -69,7 +58,7 @@ export function BookingBar() {
             id={`${id}-in`}
             name="checkIn"
             type="date"
-            min={today}
+            min={todayISO}
             value={checkIn}
             onChange={(e) => onCheckInChange(e.target.value)}
             aria-invalid={Boolean(errors.checkIn)}
@@ -91,7 +80,7 @@ export function BookingBar() {
             id={`${id}-out`}
             name="checkOut"
             type="date"
-            min={minCheckOut}
+            min={minCheckOut(checkIn, todayISO)}
             value={checkOut}
             onChange={(e) => {
               setCheckOut(e.target.value);
@@ -132,13 +121,18 @@ export function BookingBar() {
             <button
               type="button"
               aria-label="Add a guest"
-              disabled={guests >= MAX_GUESTS}
-              onClick={() => setGuests((g) => Math.min(MAX_GUESTS, g + 1))}
+              disabled={guests >= maxGuests}
+              onClick={() => setGuests((g) => Math.min(maxGuests, g + 1))}
               className={stepperClass}
             >
               <Plus size={18} aria-hidden />
             </button>
           </div>
+          {errors.guests && (
+            <p role="alert" className="mt-1 text-sm text-red-700">
+              {errors.guests}
+            </p>
+          )}
         </div>
 
         <button

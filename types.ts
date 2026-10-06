@@ -46,7 +46,7 @@ export interface NavLink {
   href: string;
 }
 
-export interface BookingQuery {
+export interface Stay {
   checkIn: string;
   checkOut: string;
   guests: number;

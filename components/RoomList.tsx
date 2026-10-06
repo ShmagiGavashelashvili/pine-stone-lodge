@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Maximize2, Users } from "lucide-react";
-import { formatShort, nightsBetween } from "@/lib/dates";
+import { describeStay, quote } from "@/lib/stay";
 import type { Room } from "@/types";
 import { useBooking } from "./BookingProvider";
 import { Reveal } from "./Reveal";
@@ -13,8 +13,6 @@ export function RoomList({ rooms }: { rooms: Room[] }) {
   const { booking } = useBooking();
   const [selected, setSelected] = useState<Room | null>(null);
 
-  const nights = booking ? nightsBetween(booking.checkIn, booking.checkOut) : 0;
-
   return (
     <>
       {booking && (
@@ -22,14 +20,15 @@ export function RoomList({ rooms }: { rooms: Room[] }) {
           role="status"
           className="mx-auto mb-10 max-w-xl rounded-full bg-pine px-6 py-3 text-center text-sm text-white md:text-base"
         >
-          Your stay: {formatShort(booking.checkIn)} – {formatShort(booking.checkOut)} · {nights}{" "}
-          {nights === 1 ? "night" : "nights"} · {booking.guests} {booking.guests === 1 ? "guest" : "guests"}
+          Your stay: {describeStay(booking)}
         </p>
       )}
 
       <ul className="grid gap-8 md:grid-cols-3">
         {rooms.map((room, i) => {
-          const fits = !booking || booking.guests <= room.maxGuests;
+          const priced = booking ? quote(booking, room) : null;
+          const fits = priced ? priced.fits : true;
+          const nights = priced?.nights ?? 0;
           return (
             <li key={room.id}>
               <Reveal delay={i * 0.1} className="h-full">
@@ -64,9 +63,9 @@ export function RoomList({ rooms }: { rooms: Room[] }) {
                           ${room.pricePerNight}
                           <span className="font-sans text-sm text-ink/75"> / night</span>
                         </p>
-                        {booking && fits && nights > 0 && (
+                        {priced && fits && nights > 0 && (
                           <p className="text-sm text-pine">
-                            ${room.pricePerNight * nights} for {nights} {nights === 1 ? "night" : "nights"}
+                            ${priced.total} for {nights} {nights === 1 ? "night" : "nights"}
                           </p>
                         )}
                         {!fits && (
