@@ -52,7 +52,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
       aria-label="Check availability"
       className="w-full rounded-2xl bg-background/95 [&_:focus-visible]:outline-pine p-4 shadow-2xl backdrop-blur md:p-5 md:pb-12"
     >
-      <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto] md:items-end">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto] md:items-end">
         <div className="md:relative">
           <label htmlFor={`${id}-in`} className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-pine">
             Check-in
@@ -67,7 +67,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
             onChange={(e) => onCheckInChange(e.target.value)}
             aria-invalid={Boolean(errors.checkIn)}
             aria-describedby={errors.checkIn ? `${id}-in-err` : undefined}
-            className={inputClass}
+            className={`${inputClass} min-w-0 max-w-full`}
           />
           {errors.checkIn && (
             <FieldError id={`${id}-in-err`} className={errorClass}>{errors.checkIn}</FieldError>
@@ -90,7 +90,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
             }}
             aria-invalid={Boolean(errors.checkOut)}
             aria-describedby={errors.checkOut ? `${id}-out-err` : undefined}
-            className={inputClass}
+            className={`${inputClass} min-w-0 max-w-full`}
           />
           {errors.checkOut && (
             <FieldError id={`${id}-out-err`} className={errorClass}>{errors.checkOut}</FieldError>
@@ -104,7 +104,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
           <div
             role="group"
             aria-labelledby={`${id}-guests-label`}
-            className={`flex items-center justify-between rounded-lg border ${fieldBorder} bg-white px-1.5 py-1.5`}
+            className={`flex items-center justify-between rounded-lg border ${fieldBorder} bg-white px-1.5 py-0.5`}
           >
             <button
               type="button"
