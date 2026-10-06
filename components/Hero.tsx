@@ -1,4 +1,5 @@
 import Image from "next/image";
+import heroImage from "@/public/images/hero-alpine-sunrise.jpg";
 import { photos, rooms } from "@/data";
 import { maxGuests } from "@/lib/stay";
 import { BookingBar } from "./BookingBar";
@@ -8,10 +9,11 @@ export function Hero() {
   return (
     <section id={SECTION.top} className="focus-light relative flex min-h-svh flex-col text-white">
       <Image
-        src={photos.hero.src}
+        src={heroImage}
         alt={photos.hero.alt}
         fill
         priority
+        placeholder="blur"
         sizes="100vw"
         className="object-cover"
       />
