@@ -62,7 +62,7 @@ export function BookingBar({ maxGuests }: { maxGuests: number }) {
       onSubmit={onSubmit}
       noValidate
       aria-label="Check availability"
-      className="w-full rounded-2xl bg-background/95 [&_:focus-visible]:outline-pine p-4 shadow-2xl backdrop-blur md:p-5 md:pb-12"
+      className="w-full rounded-2xl bg-background/95 [&_:focus-visible]:outline-pine p-4 shadow-2xl md:p-5 md:pb-12"
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto] md:items-end">
         <div className="md:relative">

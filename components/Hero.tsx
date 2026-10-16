@@ -7,13 +7,12 @@ import { SECTION } from "@/constants/sections";
 
 export function Hero() {
   return (
-    <section id={SECTION.top} className="focus-light relative flex min-h-svh flex-col text-white">
+    <section id={SECTION.top} className="focus-light relative flex min-h-svh flex-col bg-pine-dark text-white">
       <Image
         src={heroImage}
         alt={photos.hero.alt}
         fill
         priority
-        placeholder="blur"
         sizes="100vw"
         className="object-cover"
       />

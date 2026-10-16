@@ -59,7 +59,7 @@ export function Navbar() {
     <header
       ref={headerRef}
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        solid ? "bg-background/95 text-ink shadow-sm backdrop-blur" : "focus-light bg-transparent text-white"
+        solid ? "bg-background/95 text-ink shadow-sm" : "focus-light bg-transparent text-white"
       }`}
     >
       <nav
